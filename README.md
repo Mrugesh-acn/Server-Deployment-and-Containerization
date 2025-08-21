@@ -1,91 +1,103 @@
 # Deploying a Flask API
 
-This is the project starter repo for the course Server Deployment, Containerization, and Testing.
+This is the project starter repo for the course **Server Deployment, Containerization, and Testing**.
 
-In this project you will containerize and deploy a Flask API to a Kubernetes cluster using Docker, AWS EKS, CodePipeline, and CodeBuild.
+In this project, you will containerize and deploy a Flask API to a Kubernetes cluster using **Docker**, **AWS EKS**, **CodePipeline**, and **CodeBuild**.
 
-The Flask app that will be used for this project consists of a simple API with three endpoints:
+The Flask app used in this project includes a simple API with three endpoints:
 
-- `GET '/'`: This is a simple health check, which returns the response 'Healthy'. 
-- `POST '/auth'`: This takes a email and password as json arguments and returns a JWT based on a custom secret.
-- `GET '/contents'`: This requires a valid JWT, and returns the un-encrpyted contents of that token. 
+* `GET '/'`: A simple health check that returns the response `'Healthy'`.
+* `POST '/auth'`: Accepts email and password as JSON arguments and returns a JWT based on a custom secret.
+* `GET '/contents'`: Requires a valid JWT and returns the unencrypted contents of the token.
 
-The app relies on a secret set as the environment variable `JWT_SECRET` to produce a JWT. The built-in Flask server is adequate for local development, but not production, so you will be using the production-ready [Gunicorn](https://gunicorn.org/) server when deploying the app.
+The app uses a secret set as the environment variable `JWT_SECRET` to produce a JWT. The built-in Flask server is suitable for local development, but in production, you will use the production-ready [Gunicorn](https://gunicorn.org/) server.
 
+---
 
+## 🔧 Prerequisites
 
-## Prerequisites
+* **Docker Desktop** - [Install Docker](https://docs.docker.com/install/)
 
-* Docker Desktop - Installation instructions for all OSes can be found <a href="https://docs.docker.com/install/" target="_blank">here</a>.
-* Git: <a href="https://git-scm.com/downloads" target="_blank">Download and install Git</a> for your system. 
-* Code editor: You can <a href="https://code.visualstudio.com/download" target="_blank">download and install VS code</a> here.
-* AWS Account
-* Python version between 3.7 and 3.9. Check the current version using:
-```bash
-#  Mac/Linux/Windows 
-python --version
-```
-You can download a specific release version from <a href="https://www.python.org/downloads/" target="_blank">here</a>.
+* **Git** - [Download Git](https://git-scm.com/downloads)
 
-* Python package manager - PIP 19.x or higher. PIP is already installed in Python 3 >=3.4 downloaded from python.org . However, you can upgrade to a specific version, say 20.2.3, using the command:
-```bash
-#  Mac/Linux/Windows Check the current version
-pip --version
-# Mac/Linux
-pip install --upgrade pip==20.2.3
-# Windows
-python -m pip install --upgrade pip==20.2.3
-```
-* Terminal
-   * Mac/Linux users can use the default terminal.
-   * Windows users can use either the GitBash terminal or WSL. 
-* Command line utilities:
-  * AWS CLI installed and configured using the `aws configure` command. Another important configuration is the region. Do not use the us-east-1 because the cluster creation may fails mostly in us-east-1. Let's change the default region to:
+* **Code editor** - [Download VS Code](https://code.visualstudio.com/download)
+
+* **AWS Account**
+
+* **Python** (v3.7 - v3.9)
+
   ```bash
-  aws configure set region us-east-2  
+  python --version
   ```
-  Ensure to create all your resources in a single region. 
-  * EKSCTL installed in your system. Follow the instructions [available here](https://docs.aws.amazon.com/eks/latest/userguide/eksctl.html#installing-eksctl) or <a href="https://eksctl.io/introduction/#installation" target="_blank">here</a> to download and install `eksctl` utility. 
-  * The KUBECTL installed in your system. Installation instructions for kubectl can be found <a href="https://kubernetes.io/docs/tasks/tools/install-kubectl/" target="_blank">here</a>. 
 
+  [Download Python](https://www.python.org/downloads/)
 
-## Initial setup
+* **PIP** 19.x or higher
 
-1. Fork the <a href="https://github.com/udacity/cd0157-Server-Deployment-and-Containerization" target="_blank">Server and Deployment Containerization Github repo</a> to your Github account.
-1. Locally clone your forked version to begin working on the project.
-```bash
-git clone https://github.com/SudKul/cd0157-Server-Deployment-and-Containerization.git
-cd cd0157-Server-Deployment-and-Containerization/
-```
-1. These are the files relevant for the current project:
-```bash
-.
-├── Dockerfile 
-├── README.md
-├── aws-auth-patch.yml #ToDo
-├── buildspec.yml      #ToDo
-├── ci-cd-codepipeline.cfn.yml #ToDo
-├── iam-role-policy.json  #ToDo
-├── main.py
-├── requirements.txt
-├── simple_jwt_api.yml
-├── test_main.py  #ToDo
-└── trust.json     #ToDo 
-```
+  ```bash
+  pip --version
+  pip install --upgrade pip==20.2.3
+  ```
 
-     
-## Project Steps
+* **Terminal**
 
-Completing the project involves several steps:
+  * Mac/Linux: Default terminal
+  * Windows: GitBash or WSL
 
-1. Write a Dockerfile for a simple Flask API
-2. Build and test the container locally
-3. Create an EKS cluster
-4. Store a secret using AWS Parameter Store
-5. Create a CodePipeline pipeline triggered by GitHub checkins
-6. Create a CodeBuild stage which will build, test, and deploy your code
+* **Command line utilities**
 
-For more detail about each of these steps, see the project lesson.
+  * **AWS CLI** - Configured with:
 
+    ```bash
+    aws configure
+    aws configure set region us-east-2
+    ```
 
-exposed URL - a1b2c3d4e5f6.elb.amazonaws.com
+    *(Avoid `us-east-1` due to potential provisioning issues)*
+
+  * **EKSCTL** - [Install eksctl](https://eksctl.io/introduction/#installation)
+
+  * **KUBECTL** - [Install kubectl](https://kubernetes.io/docs/tasks/tools/install-kubectl/)
+
+---
+
+## 🚀 Initial Setup
+
+**Project file structure**
+
+   ```bash
+   .
+   ├── Dockerfile 
+   ├── README.md
+   ├── aws-auth-patch.yml       # ToDo
+   ├── buildspec.yml            # ToDo
+   ├── ci-cd-codepipeline.cfn.yml  # ToDo
+   ├── iam-role-policy.json     # ToDo
+   ├── main.py
+   ├── requirements.txt
+   ├── simple_jwt_api.yml
+   ├── test_main.py             # ToDo
+   └── trust.json               # ToDo 
+   ```
+
+---
+
+## ✅ Project Steps
+
+1. Create a `Dockerfile` for the Flask app
+2. Build and test the Docker image locally
+3. Create an **EKS** cluster
+4. Store a secret in **AWS Parameter Store**
+5. Set up **AWS CodePipeline** with GitHub integration
+6. Create a **CodeBuild** stage to build, test, and deploy the app
+
+---
+
+## 🌐 Application Endpoint
+
+**Deployed EKS Endpoint URL**:
+👉 [https://6E20A4EE0F78779110029A9A626F46E1.gr7.us-east-1.eks.amazonaws.com](https://6E20A4EE0F78779110029A9A626F46E1.gr7.us-east-1.eks.amazonaws.com)
+
+---
+
+Let me know if you want this saved to a file or pushed to your GitHub repo automatically.

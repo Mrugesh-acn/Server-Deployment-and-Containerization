@@ -1,0 +1,34 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: simple-jwt-api
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: simple-jwt-api
+  template:
+    metadata:
+      labels:
+        app: simple-jwt-api
+    spec:
+      containers:
+      - name: simple-jwt-api
+        image: 728399044860.dkr.ecr.ap-south-1.amazonaws.com/simple-jwt-api:latest
+        ports:
+        - containerPort: 8080
+        imagePullPolicy: Always
+
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: simple-jwt-api
+spec:
+  selector:
+    app: simple-jwt-api
+  ports:
+    - protocol: TCP
+      port: 80
+      targetPort: 8080
+  type: LoadBalancer
